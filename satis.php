@@ -45,7 +45,8 @@ try {
             resim_url_8,
             resim_url_9,
             resim_url_10
-        FROM urunler 
+        FROM urunler
+        WHERE aktif = 1
         ORDER BY urun_adi
     ");
     $urunler = $stmt->fetchAll(PDO::FETCH_ASSOC);
