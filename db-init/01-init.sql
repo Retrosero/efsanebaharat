@@ -9055,7 +9055,8 @@ INSERT INTO `sayfalar` (`id`, `sayfa_adi`, `sayfa_url`, `aciklama`, `aktif`, `cr
 (10, 'Roller', 'roller.php', 'Rol yönetimi', 1, '2025-03-10 20:56:15'),
 (11, 'Raporlar', 'raporlar.php', 'Raporlar', 1, '2025-03-10 20:56:15'),
 (12, 'Ayarlar', 'ayarlar.php', 'Sistem ayarları', 1, '2025-03-10 20:56:15'),
-(13, 'gunsonu', '', 'Gün Sonu Raporu', 1, '2025-05-16 20:12:18');
+(13, 'gunsonu', '', 'Gün Sonu Raporu', 1, '2025-05-16 20:12:18'),
+(14, 'Evraklar', 'evraklar.php', 'Tüm işlem fişleri', 1, '2025-05-16 20:12:18');
 
 -- --------------------------------------------------------
 

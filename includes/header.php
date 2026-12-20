@@ -348,6 +348,13 @@ if (!in_array($current_page, $exempt_pages)) {
       </a>
       <?php endif; ?>
       
+      <?php if (sayfaErisimKontrol($pdo, 'evraklar.php')): ?>
+      <a href="evraklar.php" class="<?= basename($_SERVER['PHP_SELF']) == 'evraklar.php' ? 'active' : '' ?>">
+        <i class="ri-file-copy-2-line"></i>
+        <span>Evraklar</span>
+      </a>
+      <?php endif; ?>
+      
       <?php if (sayfaErisimKontrol($pdo, 'satis.php')): ?>
       <a href="satis.php" class="<?= basename($_SERVER['PHP_SELF']) == 'satis.php' ? 'active' : '' ?>">
         <i class="ri-shopping-cart-line"></i>
@@ -407,6 +414,7 @@ if (!in_array($current_page, $exempt_pages)) {
         $menuKategorileri = [
             'Genel' => [
                 ['url' => 'index.php', 'ad' => 'Dashboard', 'ikon' => 'ri-dashboard-line', 'yetki' => 'index.php'],
+                ['url' => 'evraklar.php', 'ad' => 'Evraklar', 'ikon' => 'ri-file-copy-2-line', 'yetki' => 'evraklar.php'],
             ],
             'Satış' => [
                 ['url' => 'satis.php', 'ad' => 'Satış', 'ikon' => 'ri-shopping-cart-line', 'yetki' => 'satis.php'],
