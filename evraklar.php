@@ -3,6 +3,14 @@
 require_once 'includes/db.php';
 include 'includes/header.php';
 
+// e() normalde includes/guvenlik.php'den gelir; o dosyanın bulunmadığı eski kurulumda da sayfa çalışsın
+if (!function_exists('e')) {
+    function e($deger)
+    {
+        return htmlspecialchars((string)$deger, ENT_QUOTES, 'UTF-8');
+    }
+}
+
 const EVRAK_TURLERI = [
     'satis'    => ['ad' => 'Satış',    'renk' => 'bg-green-100 text-green-800'],
     'alis'     => ['ad' => 'Alış',     'renk' => 'bg-blue-100 text-blue-800'],
