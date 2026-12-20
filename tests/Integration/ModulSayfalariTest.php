@@ -26,6 +26,7 @@ final class ModulSayfalariTest extends IntegrationTestCase
 
         $sayfalar = [
             'Ana sayfa' => 'index.php',
+            'Evraklar' => 'evraklar.php',
             'Satış' => 'satis.php',
             'Alış' => 'alis.php',
             'Alış faturaları' => 'alis_faturalari.php',
