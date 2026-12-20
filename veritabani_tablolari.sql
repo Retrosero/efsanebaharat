@@ -372,14 +372,14 @@ ALTER TABLE `alt_kategoriler` ADD CONSTRAINT `alt_kategoriler_ibfk_1` FOREIGN KE
 ALTER TABLE `urunler` ADD CONSTRAINT `urunler_ibfk_1` FOREIGN KEY (`kategori_id`) REFERENCES `kategoriler` (`id`) ON DELETE SET NULL;
 ALTER TABLE `urunler` ADD CONSTRAINT `urunler_ibfk_2` FOREIGN KEY (`alt_kategori_id`) REFERENCES `alt_kategoriler` (`id`) ON DELETE SET NULL;
 ALTER TABLE `urunler` ADD CONSTRAINT `urunler_ibfk_3` FOREIGN KEY (`marka_id`) REFERENCES `markalar` (`id`) ON DELETE SET NULL;
-ALTER TABLE `stok_hareketleri` ADD CONSTRAINT `stok_hareketleri_ibfk_1` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE CASCADE;
+ALTER TABLE `stok_hareketleri` ADD CONSTRAINT `stok_hareketleri_ibfk_1` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE RESTRICT;
 ALTER TABLE `stok_hareketleri` ADD CONSTRAINT `stok_hareketleri_ibfk_2` FOREIGN KEY (`fatura_id`) REFERENCES `faturalar` (`id`) ON DELETE SET NULL;
 ALTER TABLE `stok_hareketleri` ADD CONSTRAINT `stok_hareketleri_ibfk_3` FOREIGN KEY (`kullanici_id`) REFERENCES `kullanicilar` (`id`) ON DELETE SET NULL;
 ALTER TABLE `faturalar` ADD CONSTRAINT `faturalar_ibfk_1` FOREIGN KEY (`musteri_id`) REFERENCES `musteriler` (`id`) ON DELETE SET NULL;
 ALTER TABLE `faturalar` ADD CONSTRAINT `faturalar_ibfk_2` FOREIGN KEY (`tedarikci_id`) REFERENCES `tedarikciler` (`id`) ON DELETE SET NULL;
 ALTER TABLE `faturalar` ADD CONSTRAINT `faturalar_ibfk_3` FOREIGN KEY (`kullanici_id`) REFERENCES `kullanicilar` (`id`) ON DELETE SET NULL;
 ALTER TABLE `fatura_detaylari` ADD CONSTRAINT `fatura_detaylari_ibfk_1` FOREIGN KEY (`fatura_id`) REFERENCES `faturalar` (`id`) ON DELETE CASCADE;
-ALTER TABLE `fatura_detaylari` ADD CONSTRAINT `fatura_detaylari_ibfk_2` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE CASCADE;
+ALTER TABLE `fatura_detaylari` ADD CONSTRAINT `fatura_detaylari_ibfk_2` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE RESTRICT;
 ALTER TABLE `odeme_tahsilat` ADD CONSTRAINT `odeme_tahsilat_ibfk_1` FOREIGN KEY (`musteri_id`) REFERENCES `musteriler` (`id`) ON DELETE SET NULL;
 ALTER TABLE `odeme_tahsilat` ADD CONSTRAINT `odeme_tahsilat_ibfk_2` FOREIGN KEY (`tedarikci_id`) REFERENCES `tedarikciler` (`id`) ON DELETE SET NULL;
 ALTER TABLE `odeme_tahsilat` ADD CONSTRAINT `odeme_tahsilat_ibfk_3` FOREIGN KEY (`fatura_id`) REFERENCES `faturalar` (`id`) ON DELETE SET NULL;

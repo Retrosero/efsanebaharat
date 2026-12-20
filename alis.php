@@ -39,7 +39,8 @@ try {
             birim_fiyat,
             stok_miktari,
             resim_url
-        FROM urunler 
+        FROM urunler
+        WHERE aktif = 1
         ORDER BY urun_adi
     ");
     $urunler = $stmt->fetchAll(PDO::FETCH_ASSOC);

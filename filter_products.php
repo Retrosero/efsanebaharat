@@ -17,7 +17,7 @@ $sql = "
     SELECT u.*, m.marka_adi 
     FROM urunler u
     LEFT JOIN markalar m ON u.marka_id = m.id 
-    WHERE 1=1
+    WHERE u.aktif = 1
 ";
 $params = [];
 

@@ -507,7 +507,7 @@ function deleteImage(urunId, resimIndex) {
 function urunSil(urunId) {
     Swal.fire({
         title: 'Emin misiniz?',
-        text: "Bu ürünü silmek istediğinizden emin misiniz? Bu işlem geri alınamaz!",
+        text: "Bu ürünü silmek istediğinizden emin misiniz? Satışı olan ürün silinmez, pasife alınır.",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#d33',
@@ -527,8 +527,8 @@ function urunSil(urunId) {
             .then(data => {
                 if (data.success) {
                     Swal.fire({
-                        title: 'Silindi!',
-                        text: 'Ürün başarıyla silindi.',
+                        title: data.pasif ? 'Pasife alındı' : 'Silindi!',
+                        text: data.mesaj || 'Ürün başarıyla silindi.',
                         icon: 'success'
                     }).then(() => {
                         window.location.href = 'urunler.php';

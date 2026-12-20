@@ -14890,7 +14890,7 @@ ALTER TABLE `faturalar`
 --
 ALTER TABLE `fatura_detaylari`
   ADD CONSTRAINT `fatura_detaylari_ibfk_1` FOREIGN KEY (`fatura_id`) REFERENCES `faturalar` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `fatura_detaylari_ibfk_2` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `fatura_detaylari_ibfk_2` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE RESTRICT;
 
 --
 -- Tablo kısıtlamaları `musteriler`
@@ -14932,7 +14932,7 @@ ALTER TABLE `sayfa_yetkileri`
 -- Tablo kısıtlamaları `stok_hareketleri`
 --
 ALTER TABLE `stok_hareketleri`
-  ADD CONSTRAINT `stok_hareketleri_ibfk_1` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `stok_hareketleri_ibfk_1` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE RESTRICT,
   ADD CONSTRAINT `stok_hareketleri_ibfk_2` FOREIGN KEY (`fatura_id`) REFERENCES `faturalar` (`id`) ON DELETE SET NULL,
   ADD CONSTRAINT `stok_hareketleri_ibfk_3` FOREIGN KEY (`kullanici_id`) REFERENCES `kullanicilar` (`id`) ON DELETE SET NULL;
 

@@ -1,6 +1,7 @@
 <?php
 // urunler.php
 $kritikStokOnly = isset($_GET['kritik']) && $_GET['kritik'] == '1';
+$pasifOnly = isset($_GET['pasif']) && $_GET['pasif'] == '1'; // silinmek istenip geçmişi olduğu için pasife alınan ürünler
 require_once 'includes/db.php';   // Veritabanı bağlantısı
 include 'includes/header.php';    // Header (sidebar + üst menü)
 
@@ -69,7 +70,8 @@ try {
                    u.birim_fiyat, u.resim_url, u.raf_no, u.ambalaj, u.koli_adeti, u.minimum_stok, m.marka_adi
             FROM urunler u 
             LEFT JOIN markalar m ON u.marka_id = m.id 
-            WHERE COALESCE(u.minimum_stok, 0) > 0
+            WHERE u.aktif = 1
+              AND COALESCE(u.minimum_stok, 0) > 0
               AND u.stok_miktari <= u.minimum_stok
             ORDER BY (u.minimum_stok - u.stok_miktari) DESC, u.id DESC
         ");
@@ -78,7 +80,8 @@ try {
             SELECT u.id, u.urun_adi, u.urun_kodu, u.barkod, u.stok_miktari, u.stok_kg, u.olcum_birimi, 
                    u.birim_fiyat, u.resim_url, u.raf_no, u.ambalaj, u.koli_adeti, u.minimum_stok, m.marka_adi
             FROM urunler u 
-            LEFT JOIN markalar m ON u.marka_id = m.id 
+            LEFT JOIN markalar m ON u.marka_id = m.id
+            WHERE u.aktif = " . ($pasifOnly ? 0 : 1) . "
             ORDER BY u.id DESC
         ");
     }
@@ -127,6 +130,14 @@ mark {
       <div class="mb-4 p-3 rounded-lg border border-red-200 bg-red-50 text-red-700 text-sm">
         Kritik stok görünümü: yalnızca kritik stok eşiğinin altına düşen ürünler listeleniyor.
       </div>
+    <?php endif; ?>
+    <?php if ($pasifOnly): ?>
+      <div class="mb-4 p-3 rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-800 text-sm">
+        Pasif ürünler: geçmiş satışları korunsun diye silinmeyip gizlenen ürünler. Tekrar kullanmak için ürünü düzenleyip aktif edin.
+        <a href="urunler.php" class="underline font-medium">Aktif ürünlere dön</a>
+      </div>
+    <?php elseif (!$kritikStokOnly): ?>
+      <div class="mb-2 text-right text-sm"><a href="urunler.php?pasif=1" class="text-gray-500 underline">Pasif ürünler</a></div>
     <?php endif; ?>
     <div class="bg-white shadow-sm p-4 md:p-6">
       <!-- Arama ve Kontroller - Sabit (Fixed) -->
