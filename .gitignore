@@ -40,3 +40,6 @@ yarn-error.log
 
 # Müşteri verisi içeren veritabanı yedekleri
 efsane-backup/
+
+# Yerel veritabanı aktarım dosyaları (gerçek veri, asla commit etmeyin)
+yedek/
